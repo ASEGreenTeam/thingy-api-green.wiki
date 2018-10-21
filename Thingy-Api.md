@@ -6,7 +6,9 @@ There are two types of endpoints the generics ones where everyone can access:
 * [/thingys{id} (PATCH)](#4-updating-thingy)
 * [/thingys{id} (DELETE)](#5-delete-thingy)
 * [/thingys (DELETE)](#6-delete-all-thingys)
+
 And the ones that only the owner of the thingy can access. Meaning that the user that for example just want to return his thingy can use these endpoints:
+
 * [/myThingy (GET)](#7-get-myThingy)
 * [/myThingy (DELETE)](#8-delete-myThingy)
 * [/myThingy{id} (PATCH)](#9-updating-myThingy)
