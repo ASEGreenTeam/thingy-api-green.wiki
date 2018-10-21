@@ -1,45 +1,38 @@
 # 0: Endpoints
-The authentication system exposes multiple endpoints:
-* [/login](#1-login)
-* [/register](#3-register)
+There are two types of endpoints the generics ones where everyone can access:
+* [/thingys (GET)](#1-thingy-list)
+* [/thingys (POST)](#2-creating-thingy)
+* [/thingys/{id} (GET)](#3-get-specific-thingy)
+* [/thingys{id} (PATCH)](#4-updating-thingy)
+* [/thingys{id} (DELETE)](#5-delete-thingy)
+* [/thingys (DELETE)](#6-delete-all-thingys)
+And the ones that only the owner of the thingy can access. Meaning that the user that for example just want to return his thingy can use these endpoints:
+* [/myThingy (GET)](#7-get-myThingy)
+* [/myThingy (DELETE)](#8-delete-myThingy)
+* [/myThingy{id} (PATCH)](#9-updating-myThingy)
 
-# 1: Login
-The client contacts the authentication server with a POST-request to the `/login` endpoint with the following payload:
+
+# 1: Thingy list
+To get a list of all thingys
+The server return a list of all thingys where each one is in this format:
+
 ```json
 {
-  "username":"test",
-  "password":"password"
+  "id": "324132413515",
+  "uuid: "uuid",
+  "alarm":"true",
+  "lightAlert":"true",
+  "soundAlert":"true",
+  "imagesCapture":"true",
+  "url":"http://' + ctx.host + /thingy/ + thingy._id"
 }
 ```
 
-The authentication server will authenticate the user and - if the credentials are valid - respond with a token pair of the following structure:
-
-```json
-{
-  "token":"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNTI0NjQzNDU3LCJleHAiOjE1MjQ2NDQzNTd9.5V7SlD3JYZCJ2W5mOvx9rcEfy4c8hrULuLeDQrG28mucHDu9mboRj7SL4aKbHccNyd4FgzNQUP8m2erPinwMjg"
-}
-```
-  
-# 2: API Access
-All API endpoints are protected and only accessible with proper authentication. Therefore in all API requests the client has to send its access token in the request header using the format:
-
+Remember that for that request and also for the others you need to be authenticate so sending with the request this header:
 ```
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNTI0NjQzNDU3LCJleHAiOjE1MjQ2NDQzNTd9.5V7SlD3JYZCJ2W5mOvx9rcEfy4c8hrULuLeDQrG28mucHDu9mboRj7SL4aKbHccNyd4FgzNQUP8m2erPinwMjg
 ```
 
-# 3: Register
-Same of login, the client contacts the authentication server with a POST-request to the `/register` endpoint with the following payload:
-```json
-{
-  "username":"test",
-  "password":"password"
-}
-```
+#7 Get myThingy
+The user can access to his thingy without sending his id or nothing, he just needs to ask to the api what his myThingy and the api throught his token will search and return his thingy
 
-The authentication server will authenticate the user and - if the credentials are valid - respond with a token pair of the following structure:
-
-```json
-{
-  "token":"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNTI0NjQzNDU3LCJleHAiOjE1MjQ2NDQzNTd9.5V7SlD3JYZCJ2W5mOvx9rcEfy4c8hrULuLeDQrG28mucHDu9mboRj7SL4aKbHccNyd4FgzNQUP8m2erPinwMjg"
-}
-```
