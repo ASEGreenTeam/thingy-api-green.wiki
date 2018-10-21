@@ -35,6 +35,6 @@ Remember that for that request and also for the others you need to be authentica
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNTI0NjQzNDU3LCJleHAiOjE1MjQ2NDQzNTd9.5V7SlD3JYZCJ2W5mOvx9rcEfy4c8hrULuLeDQrG28mucHDu9mboRj7SL4aKbHccNyd4FgzNQUP8m2erPinwMjg
 ```
 
-#7 Get myThingy
+# 7: Get myThingy
 The user can access to his thingy without sending his id or nothing, he just needs to ask to the api what his myThingy and the api throught his token will search and return his thingy
 
